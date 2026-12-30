@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 class ApiConfig {
   /// Remplacez cette URL par l'adresse de votre serveur Render apres deploiement,
   /// ex: 'https://moov-fibreteo-api.onrender.com/api/v1'
-  static const String onlineServerUrl = '';
+  static const String onlineServerUrl = 'https://moov-fibreteo-api.onrender.com/api/v1';
 
   /// Surcharge possible au lancement :
   /// flutter run --dart-define=API_BASE_URL=https://moov-fibreteo-api.onrender.com/api/v1
