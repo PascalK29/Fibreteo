@@ -57,7 +57,7 @@ ThemeData buildMoovTheme() {
       color: MoovColors.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(10),
         side: const BorderSide(color: MoovColors.border),
       ),
     ),

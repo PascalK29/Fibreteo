@@ -155,7 +155,7 @@ class DiagnosticScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: weatherColor.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(color: weatherColor.withValues(alpha: 0.28)),
             ),
             child: Column(
@@ -210,7 +210,7 @@ class DiagnosticScreen extends StatelessWidget {
                       foregroundColor: MoovColors.blue,
                       side: const BorderSide(color: Color(0xFFBFDBFE)),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),

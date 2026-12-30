@@ -78,7 +78,7 @@ class VirtualBoxScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: const Color(0xFFECFDF5),
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
                           '● ${vbox.status == 'EN_SECOURS' ? 'En secours' : 'Connectée'}',
@@ -143,7 +143,7 @@ class VirtualBoxScreen extends StatelessWidget {
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
               color: vbox.outageDetected ? const Color(0xFFFEF2F2) : const Color(0xFFECFDF5),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: vbox.outageDetected ? const Color(0xFFFECACA) : const Color(0xFFA7F3D0),
               ),
@@ -244,7 +244,7 @@ class VirtualBoxScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -310,7 +310,7 @@ class VirtualBoxScreen extends StatelessWidget {
                     backgroundColor: MoovColors.orange,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   onPressed: () => provider.toggleVirtualBox(!vbox.hotspotActive),
                   child: Text(
@@ -327,7 +327,7 @@ class VirtualBoxScreen extends StatelessWidget {
                     backgroundColor: Colors.white,
                     side: const BorderSide(color: MoovColors.border),
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(

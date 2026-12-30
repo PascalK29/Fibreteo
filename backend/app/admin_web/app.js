@@ -12,12 +12,11 @@ let cachedTechs = [];
 let currentFeaturedAlertId = null;
 
 const WEATHER_STYLE = {
-  GREEN:  { color: "#16a34a", fill: "#22c55e", label: "Zone stable" },
-  ORANGE: { color: "#d97706", fill: "#f59e0b", label: "Zone dégradée" },
-  RED:    { color: "#dc2626", fill: "#ef4444", label: "Zone en panne" },
+  GREEN:  { color: "#15803d", fill: "#22c55e" },
+  ORANGE: { color: "#b45309", fill: "#f59e0b" },
+  RED:    { color: "#b91c1c", fill: "#ef4444" },
 };
 
-// Polygones realistes des 14 communes du Grand Abidjan pour un rendu cartographique fidele a la maquette
 const ZONE_POLYGONS = {
   abobo:        [[5.452, -4.052], [5.456, -3.988], [5.394, -3.984], [5.388, -4.042]],
   anyama:       [[5.525, -4.085], [5.525, -4.012], [5.468, -4.012], [5.468, -4.085]],
@@ -46,43 +45,39 @@ function initialsOf(name) {
 
 function updateLiveClock() {
   const now = new Date();
-  const formatted = now.toLocaleDateString("fr-FR", {
+  const dateStr = now.toLocaleDateString("fr-FR", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   });
-  const time = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  const cap = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-  document.getElementById("live-datetime").textContent =
-    `Vue d'ensemble du réseau Moov Fibre · Abidjan | ${cap} · ${time}`;
+  const timeStr = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const cap = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+  document.getElementById("live-datetime").textContent = `Réseau Moov Fibre · Abidjan · ${cap}, ${timeStr}`;
 }
 
-function statusPill(status) {
-  if (status === "EN_SECOURS") return `<span class="pill-green">● En secours</span>`;
-  if (status === "BASCULEMENT") return `<span class="pill-orange">Basculement...</span>`;
-  if (status === "EN_LIGNE") return `<span class="pill-blue">● En ligne</span>`;
-  if (status === "GREEN" || status === "DISPONIBLE") return `<span class="pill-green">● ${status === "GREEN" ? "Stable" : "Disponible"}</span>`;
-  if (status === "ORANGE" || status === "ASSIGNED" || status === "EN_INTERVENTION") return `<span class="pill-orange">● ${status.replace("_", " ")}</span>`;
-  if (status === "RED" || status === "CRITIQUE" || status === "OPEN") return `<span class="pill-red">● ${status === "RED" ? "En panne" : status}</span>`;
-  return `<span class="pill-blue">${status}</span>`;
-}
-
-function bvCodeClass(status) {
-  if (status === "EN_SECOURS") return "bv-code bv-green";
-  if (status === "BASCULEMENT") return "bv-code bv-amber";
-  return "bv-code bv-blue";
+function statusMarkup(status) {
+  if (status === "EN_SECOURS") return `<span class="st-text st-green"><i class="dot dot-green"></i>En secours</span>`;
+  if (status === "BASCULEMENT") return `<span class="st-text st-amber"><i class="dot dot-orange"></i>Basculement</span>`;
+  if (status === "EN_LIGNE") return `<span class="st-text"><i class="dot dot-green"></i>En ligne</span>`;
+  if (status === "GREEN") return `<span class="st-text st-green"><i class="dot dot-green"></i>Stable</span>`;
+  if (status === "ORANGE") return `<span class="st-text st-amber"><i class="dot dot-orange"></i>Dégradée</span>`;
+  if (status === "RED") return `<span class="st-text st-red"><i class="dot dot-red"></i>En panne</span>`;
+  if (status === "DISPONIBLE") return `<span class="st-text st-green"><i class="dot dot-green"></i>Disponible</span>`;
+  if (status === "EN_INTERVENTION" || status === "ASSIGNED") return `<span class="st-text st-amber"><i class="dot dot-orange"></i>${status.replace("_", " ")}</span>`;
+  if (status === "CRITIQUE" || status === "OPEN") return `<span class="st-text st-red"><i class="dot dot-red"></i>${status}</span>`;
+  return `<span class="st-text">${status.replace("_", " ")}</span>`;
 }
 
 function showSection(sectionId) {
-  const normalized = sectionId === "map" || sectionId === "vbox" ? "overview" : sectionId;
+  const target = sectionId === "map" || sectionId === "vbox" ? "overview" : sectionId;
   document.querySelectorAll(".section-view").forEach((sec) => {
-    sec.classList.toggle("hidden", sec.id !== `section-${normalized}`);
+    sec.classList.toggle("hidden", sec.id !== `section-${target}`);
   });
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.section === sectionId);
   });
-  if (normalized === "overview" && mapInstance) {
+  if (target === "overview" && mapInstance) {
     setTimeout(() => mapInstance.invalidateSize(), 120);
   }
 }
@@ -106,10 +101,6 @@ function initUI() {
     });
   });
 
-  document.getElementById("btn-see-network").addEventListener("click", () => {
-    showSection("overview");
-    document.querySelector(".map-card").scrollIntoView({ behavior: "smooth" });
-  });
   document.getElementById("btn-bell").addEventListener("click", () => showSection("alerts"));
   document.getElementById("btn-view-full-analysis").addEventListener("click", () => showSection("alerts"));
   document.getElementById("btn-all-clients").addEventListener("click", () => showSection("clients"));
@@ -121,7 +112,7 @@ function initUI() {
   document.getElementById("btn-expand-map").addEventListener("click", () => {
     const frame = document.querySelector(".map-frame");
     frame.classList.toggle("expanded");
-    setTimeout(() => mapInstance && mapInstance.invalidateSize(), 180);
+    setTimeout(() => mapInstance && mapInstance.invalidateSize(), 160);
   });
 
   document.getElementById("vbox-master-switch").addEventListener("change", (e) => {
@@ -132,10 +123,14 @@ function initUI() {
     renderVboxClients(e.target.value);
   });
 
-  // Modal Nouvelle intervention
   const modal = document.getElementById("intervention-modal");
   document.getElementById("btn-open-modal").addEventListener("click", () => {
-    populateModalSelects();
+    document.getElementById("modal-alert-select").innerHTML = cachedAlerts
+      .map((a) => `<option value="${a.id}">${a.priority_code} · ${a.zone_name} : ${a.title}</option>`)
+      .join("");
+    document.getElementById("modal-tech-select").innerHTML = cachedTechs
+      .map((t) => `<option value="${t.id}">${t.full_name} (${t.team_name})</option>`)
+      .join("");
     modal.classList.remove("hidden");
   });
   document.getElementById("btn-close-modal").addEventListener("click", () => modal.classList.add("hidden"));
@@ -150,21 +145,10 @@ function initUI() {
   });
 }
 
-function populateModalSelects() {
-  const alertSel = document.getElementById("modal-alert-select");
-  alertSel.innerHTML = cachedAlerts
-    .map((a) => `<option value="${a.id}">${a.priority_code} · ${a.zone_name} : ${a.title}</option>`)
-    .join("");
-  const techSel = document.getElementById("modal-tech-select");
-  techSel.innerHTML = cachedTechs
-    .map((t) => `<option value="${t.id}">${t.full_name} (${t.team_name} · ${t.availability_status})</option>`)
-    .join("");
-}
-
 function initMap() {
   if (mapInstance) return;
   mapInstance = L.map("abidjan-map", { zoomControl: false }).setView([5.338, -3.998], 11);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
     attribution: "&copy; OpenStreetMap &copy; CARTO",
     subdomains: "abcd",
     maxZoom: 18,
@@ -179,34 +163,19 @@ function renderMapZones(weatherData) {
   document.getElementById("map-nodes-pill").textContent =
     `${weatherData.total_nodes} noeuds · ${weatherData.online_ratio_pct}% en ligne`;
   document.getElementById("sidebar-coverage").textContent =
-    `Couverture ${weatherData.online_ratio_pct}% · ${weatherData.total_zones} communes`;
+    `${weatherData.online_ratio_pct}% en ligne · ${weatherData.total_zones} communes`;
 
   weatherData.zones.forEach((z) => {
     const st = WEATHER_STYLE[z.current_weather] || WEATHER_STYLE.GREEN;
     const coords = ZONE_POLYGONS[z.slug];
-    let shape;
-
-    if (coords) {
-      shape = L.polygon(coords, {
-        color: st.color,
-        fillColor: st.fill,
-        fillOpacity: z.current_weather === "RED" ? 0.44 : 0.32,
-        weight: 1.6,
-      });
-    } else {
-      shape = L.circle([z.latitude, z.longitude], {
-        color: st.color,
-        fillColor: st.fill,
-        fillOpacity: 0.34,
-        weight: 1.6,
-        radius: 1500,
-      });
-    }
+    const shape = coords
+      ? L.polygon(coords, { color: st.color, fillColor: st.fill, fillOpacity: 0.28, weight: 1.4 })
+      : L.circle([z.latitude, z.longitude], { color: st.color, fillColor: st.fill, fillOpacity: 0.28, weight: 1.4, radius: 1400 });
 
     const marker = L.circleMarker([z.latitude, z.longitude], {
-      radius: z.current_weather === "RED" ? 6.5 : 4.5,
+      radius: 4.5,
       color: "#ffffff",
-      weight: 2,
+      weight: 1.5,
       fillColor: st.color,
       fillOpacity: 1,
     });
@@ -214,13 +183,13 @@ function renderMapZones(weatherData) {
     marker.bindTooltip(z.name, {
       permanent: ["abobo", "yopougon", "cocody", "plateau", "treichville", "marcory", "koumassi", "port-bouet", "anyama"].includes(z.slug),
       direction: "right",
-      offset: [6, 0],
+      offset: [5, 0],
       className: "zone-pill-label",
     });
 
     const onSelect = () => {
       document.getElementById("selected-zone-bar").innerHTML = `
-        <div><strong>${z.name}</strong> ${statusPill(z.current_weather)}</div>
+        <div><strong>${z.name}</strong> &nbsp; ${statusMarkup(z.current_weather)}</div>
         <div>Débit : <strong>${z.current_download_mbps} Mbps</strong> · Latence : <strong>${z.current_latency_ms} ms</strong> · Saturation : <strong>${z.current_saturation_pct}%</strong> · Abonnés : <strong>${z.subscriber_count.toLocaleString("fr-FR")}</strong></div>
       `;
     };
@@ -242,26 +211,20 @@ function renderOverview(data) {
   document.getElementById("kpi-backup").textContent = k.backup_clients_count.toLocaleString("fr-FR");
   document.getElementById("kpi-outages").textContent = k.active_outages_count;
   document.getElementById("nav-alerts-count").textContent = k.active_outages_count;
-  document.getElementById("bell-count").textContent = Math.min(9, k.active_outages_count);
+  document.getElementById("bell-count").textContent = k.active_outages_count;
   document.getElementById("nav-clients-count").textContent = k.total_subscribers.toLocaleString("fr-FR");
   document.getElementById("btn-all-clients").textContent = `Voir tous les clients (${k.total_subscribers.toLocaleString("fr-FR")}) ›`;
-  document.getElementById("prevented-chart-badge").textContent = `● ${k.prevented_outages_month} ce mois-ci`;
+  document.getElementById("prevented-chart-badge").textContent = `${k.prevented_outages_month} ce mois`;
 
-  // Panneau alerte panne prevue
   const fa = data.featured_alert;
   if (fa) {
     currentFeaturedAlertId = fa.id;
-    const prob = Math.round(fa.failure_probability_pct);
     document.getElementById("fa-title").textContent = fa.title;
     document.getElementById("fa-sub").textContent = `Secteur ${fa.zone_name} · Noeud ${fa.node_code}`;
     document.getElementById("fa-desc").textContent = fa.description;
-    document.getElementById("fa-prob").textContent = `${prob}%`;
+    document.getElementById("fa-prob").textContent = `${Math.round(fa.failure_probability_pct)}%`;
     document.getElementById("fa-horizon").textContent = `${fa.horizon_hours}h`;
     document.getElementById("fa-impact").textContent = `${fa.estimated_impacted} clients`;
-
-    const circumference = 94.2;
-    const offset = circumference - (circumference * prob) / 100;
-    document.getElementById("fa-donut-arc").setAttribute("stroke-dashoffset", offset.toFixed(1));
   }
 
   renderVboxClients("");
@@ -279,35 +242,35 @@ function renderVboxClients(query) {
   document.getElementById("vbox-clients-body").innerHTML = rows
     .slice(0, 5)
     .map(
-      (c, i) => `
+      (c) => `
       <tr>
         <td>
           <div class="client-cell">
-            <span class="mini-avatar av-${i % 5}">${initialsOf(c.full_name)}</span>
+            <span class="avatar-neutral">${initialsOf(c.full_name)}</span>
             <strong>${c.full_name}</strong>
           </div>
         </td>
         <td>${c.zone_name} · ${c.plan_name}</td>
-        <td><span class="${bvCodeClass(c.status)}">${c.virtual_box_code}</span></td>
-        <td>${statusPill(c.status)}</td>
+        <td><span class="code-mono">${c.virtual_box_code}</span></td>
+        <td>${statusMarkup(c.status)}</td>
       </tr>`
     )
     .join("");
 
   document.getElementById("full-clients-body").innerHTML = cachedOverview.vbox_clients
     .map(
-      (c, i) => `
+      (c) => `
       <tr>
         <td>
           <div class="client-cell">
-            <span class="mini-avatar av-${i % 5}">${initialsOf(c.full_name)}</span>
+            <span class="avatar-neutral">${initialsOf(c.full_name)}</span>
             <strong>${c.full_name}</strong>
           </div>
         </td>
         <td>${c.zone_name} · ${c.plan_name}</td>
-        <td><span class="${bvCodeClass(c.status)}">${c.virtual_box_code}</span></td>
+        <td><span class="code-mono">${c.virtual_box_code}</span></td>
         <td>${c.consumed_gb} / ${c.backup_quota_gb} Go</td>
-        <td>${statusPill(c.status)}</td>
+        <td>${statusMarkup(c.status)}</td>
       </tr>`
     )
     .join("");
@@ -320,12 +283,11 @@ function renderDispatchQueue(items) {
       return `
         <div class="dispatch-row">
           <div class="dispatch-left">
-            <span class="prio-square prio-${prio}">${prio}</span>
-            <div class="tech-avatar">${initialsOf(item.full_name)}</div>
-            <div class="tech-info">
+            <span class="prio-tag prio-${prio}">${prio}</span>
+            <div>
               <div class="tech-name">${item.full_name}</div>
-              <div class="tech-team">${item.team_name} · ${item.base_zone_name}</div>
-              <span class="tech-issue-pill issue-${prio}">${item.issue_summary || ""}</span>
+              <div class="tech-meta">${item.team_name} · ${item.base_zone_name}</div>
+              <div class="tech-meta">${item.issue_summary || ""}</div>
             </div>
           </div>
           <div class="dispatch-right">
@@ -340,10 +302,6 @@ function renderDispatchQueue(items) {
 function renderCharts(speedPoints, preventedPoints) {
   const speedCtx = document.getElementById("speedChart").getContext("2d");
   if (speedChartInstance) speedChartInstance.destroy();
-  const grad = speedCtx.createLinearGradient(0, 0, 0, 120);
-  grad.addColorStop(0, "rgba(14, 99, 224, 0.28)");
-  grad.addColorStop(1, "rgba(14, 99, 224, 0.02)");
-
   speedChartInstance = new Chart(speedCtx, {
     type: "line",
     data: {
@@ -351,13 +309,13 @@ function renderCharts(speedPoints, preventedPoints) {
       datasets: [
         {
           data: speedPoints.map((p) => p.avg_download_mbps),
-          borderColor: "#0e63e0",
-          backgroundColor: grad,
-          borderWidth: 2,
+          borderColor: "#0b5ed7",
+          backgroundColor: "rgba(11, 94, 215, 0.08)",
+          borderWidth: 1.8,
           fill: true,
-          tension: 0.35,
-          pointRadius: 2.5,
-          pointBackgroundColor: "#0e63e0",
+          tension: 0.25,
+          pointRadius: 2,
+          pointBackgroundColor: "#0b5ed7",
         },
       ],
     },
@@ -366,8 +324,8 @@ function renderCharts(speedPoints, preventedPoints) {
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: "#94a3b8" } },
-        y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 }, color: "#94a3b8", maxTicksLimit: 4 } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: "#6b7280" } },
+        y: { beginAtZero: true, grid: { color: "#eef0f4" }, ticks: { font: { size: 10 }, color: "#6b7280", maxTicksLimit: 4 } },
       },
     },
   });
@@ -381,9 +339,9 @@ function renderCharts(speedPoints, preventedPoints) {
       datasets: [
         {
           data: preventedPoints.map((p) => p.count),
-          backgroundColor: ["#2563eb", "#2563eb", "#2563eb", "#f97316"],
-          borderRadius: 6,
-          barThickness: 20,
+          backgroundColor: "#0b5ed7",
+          borderRadius: 3,
+          barThickness: 22,
         },
       ],
     },
@@ -392,8 +350,8 @@ function renderCharts(speedPoints, preventedPoints) {
       maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
-        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: "#94a3b8" } },
-        y: { beginAtZero: true, grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 }, color: "#94a3b8", maxTicksLimit: 4 } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: "#6b7280" } },
+        y: { beginAtZero: true, grid: { color: "#eef0f4" }, ticks: { font: { size: 10 }, color: "#6b7280", maxTicksLimit: 4 } },
       },
     },
   });
@@ -406,16 +364,16 @@ function renderAllAlertsTable() {
     .map(
       (a) => `
       <tr>
-        <td><span class="prio-square prio-${a.priority_code}" style="width:auto;padding:0 8px;">${a.priority_code} · ${Math.round(a.priority_score)}</span></td>
-        <td><strong>${a.zone_name}</strong><br/><span class="tech-team">${a.node_code}</span></td>
-        <td><strong>${a.title}</strong><br/><span class="tech-team">${a.description}</span></td>
+        <td><span class="prio-tag prio-${a.priority_code}">${a.priority_code}</span></td>
+        <td><strong>${a.zone_name}</strong><br/><span class="tech-meta">${a.node_code}</span></td>
+        <td><strong>${a.title}</strong><br/><span class="tech-meta">${a.description}</span></td>
         <td>${a.estimated_impacted} abonnés</td>
         <td>${a.recommended_technician_name || "--"} (${a.recommended_distance_km ?? "--"} km)</td>
-        <td>${statusPill(a.status)}</td>
+        <td>${statusMarkup(a.status)}</td>
         <td>
           ${
             a.assigned_technician_name
-              ? `<span class="pill-green">${a.assigned_technician_name}</span>`
+              ? `<span class="st-text st-green">${a.assigned_technician_name}</span>`
               : `<button class="btn-assign" onclick="assignTechnician(${a.id}, ${a.recommended_technician_id})">Assigner</button>`
           }
         </td>
@@ -432,7 +390,7 @@ function renderTechniciansTable(techs) {
       <tr>
         <td>
           <div class="client-cell">
-            <span class="mini-avatar av-0">${initialsOf(t.full_name)}</span>
+            <span class="avatar-neutral">${initialsOf(t.full_name)}</span>
             <strong>${t.full_name}</strong>
           </div>
         </td>
@@ -440,7 +398,7 @@ function renderTechniciansTable(techs) {
         <td>${t.base_zone_name}</td>
         <td>${t.specialty}</td>
         <td>${t.active_interventions}</td>
-        <td>${statusPill(t.availability_status)}</td>
+        <td>${statusMarkup(t.availability_status)}</td>
       </tr>`
     )
     .join("");
@@ -453,7 +411,7 @@ function renderZoneStatsTable(stats) {
       <tr>
         <td><strong>${s.name}</strong></td>
         <td>${s.profile_type}</td>
-        <td>${statusPill(s.current_weather)}</td>
+        <td>${statusMarkup(s.current_weather)}</td>
         <td><strong>${s.avg_download_24h_mbps} Mbps</strong></td>
         <td>${s.avg_latency_24h_ms} ms</td>
         <td>${s.avg_saturation_24h_pct}%</td>
@@ -486,11 +444,11 @@ async function notifyFeaturedClients() {
 }
 
 async function runSimulationTick() {
-  const lbl = document.getElementById("last-update-label");
-  lbl.textContent = "Actualisation...";
+  const btn = document.getElementById("btn-sim-tick");
+  btn.textContent = "Actualisation...";
   await fetch(`${API_BASE}/admin/simulate/tick`, { method: "POST" });
   await loadAllData();
-  lbl.textContent = "Mise à jour à l'instant";
+  btn.textContent = "Actualiser la télémétrie";
 }
 
 async function loadAllData() {
