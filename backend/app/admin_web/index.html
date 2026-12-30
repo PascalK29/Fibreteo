@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moov Fibre Côte d'Ivoire | Administration Réseau</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/admin/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar bleu nuit Moov -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">M</div>
+          <div class="brand-text">
+            <span class="brand-moov">Moov</span>
+            <span class="brand-fibre">Fibre</span>
+            <span class="brand-ci">Côte d'Ivoire</span>
+          </div>
+        </div>
+
+        <div class="role-badge">
+          <span class="dot-blue"></span>
+          <span>Admin Moov</span>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-section="overview">
+            <span>Vue d'ensemble</span>
+          </button>
+          <button class="nav-item" data-section="alerts">
+            <span>Pannes &amp; Incidents</span>
+            <span class="nav-badge" id="nav-alerts-count">0</span>
+          </button>
+          <button class="nav-item" data-section="technicians">
+            <span>Techniciens</span>
+          </button>
+          <button class="nav-item" data-section="stats">
+            <span>Statistiques zones</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="coverage-card">
+          <div class="coverage-title">Réseau Fibre Abidjan</div>
+          <div class="coverage-sub" id="sidebar-coverage">Couverture 92% | 14 communes</div>
+          <button class="btn-outline-light" id="btn-sim-tick">Actualiser télémétrie</button>
+        </div>
+        <div class="user-card">
+          <div class="avatar-navy">KK</div>
+          <div>
+            <div class="user-name">K. Koné</div>
+            <div class="user-role">Administrateur</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <h1 class="page-title">Bonjour, Kouassi</h1>
+          <div class="page-subtitle">
+            <span>Vue d'ensemble du réseau Moov Fibre : Abidjan</span>
+            <span class="sep">|</span>
+            <span class="status-live"><span class="dot-green"></span>Système opérationnel</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <input
+            type="search"
+            id="global-search"
+            class="search-input"
+            placeholder="Rechercher un client, une zone, un technicien..."
+          />
+          <button class="btn-primary" id="btn-refresh-all">Actualiser le direct</button>
+        </div>
+      </header>
+
+      <!-- VUE PRINCIPALE : VUE D'ENSEMBLE -->
+      <section id="section-overview" class="section-view">
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <div class="kpi-icon icon-blue">Mb</div>
+            <div class="kpi-body">
+              <div class="kpi-label">Débit moyen</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-speed">--</span>
+                <span class="kpi-unit">Mbps</span>
+                <span class="kpi-delta positive" id="kpi-speed-delta">+12,4%</span>
+              </div>
+              <div class="kpi-foot">vs hier</div>
+            </div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-icon icon-orange">OK</div>
+            <div class="kpi-body">
+              <div class="kpi-label">Pannes évitées</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-prevented">--</span>
+                <span class="kpi-delta positive" id="kpi-prevented-delta">+40%</span>
+              </div>
+              <div class="kpi-foot">ce mois-ci</div>
+            </div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-icon icon-sky">BV</div>
+            <div class="kpi-body">
+              <div class="kpi-label">Clients en secours</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-backup">--</span>
+                <span class="kpi-delta positive" id="kpi-backup-delta">+8,1%</span>
+              </div>
+              <div class="kpi-foot">box basculées</div>
+            </div>
+          </article>
+
+          <article class="card kpi-card">
+            <div class="kpi-icon icon-red">!</div>
+            <div class="kpi-body">
+              <div class="kpi-label">Pannes actives</div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-outages">--</span>
+                <span class="kpi-delta positive" id="kpi-outages-delta">-3</span>
+              </div>
+              <div class="kpi-foot">vs hier</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Carte reseau + Panneau Alerte Panne Prevue -->
+        <div class="middle-grid">
+          <article class="card map-card">
+            <div class="card-header">
+              <div>
+                <h2>Carte réseau : Abidjan</h2>
+                <p>État des 14 communes en temps réel</p>
+              </div>
+              <div class="legend-row">
+                <span><i class="dot dot-green"></i>Zone stable</span>
+                <span><i class="dot dot-orange"></i>Zone dégradée</span>
+                <span><i class="dot dot-red"></i>Zone en panne</span>
+              </div>
+            </div>
+            <div class="map-wrapper">
+              <div class="map-pill-top" id="map-nodes-pill">142 noeuds | 96% en ligne</div>
+              <div id="abidjan-map"></div>
+            </div>
+            <div class="zone-detail-bar" id="selected-zone-bar">
+              Cliquez sur une commune de la carte pour afficher sa télémétrie.
+            </div>
+          </article>
+
+          <article class="card alert-panel">
+            <div class="card-header">
+              <h2>Alerte : Panne prévue</h2>
+              <span class="pill-soft-orange">Veille active</span>
+            </div>
+
+            <div class="featured-alert-box" id="featured-alert-box">
+              <div class="featured-title" id="fa-title">Chargement...</div>
+              <div class="featured-sub" id="fa-sub"></div>
+              <p class="featured-desc" id="fa-desc"></p>
+            </div>
+
+            <div class="featured-metrics">
+              <div class="metric-tile">
+                <span class="metric-lbl">Probabilité</span>
+                <strong class="metric-val" id="fa-prob">--%</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-lbl">Horizon</span>
+                <strong class="metric-val" id="fa-horizon">--h</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-lbl">Impact estimé</span>
+                <strong class="metric-val" id="fa-impact">-- clients</strong>
+              </div>
+            </div>
+
+            <button class="btn-orange-full" id="btn-notify-clients">
+              Prévenir les clients concernés
+            </button>
+            <div class="notify-feedback" id="notify-feedback"></div>
+          </article>
+        </div>
+
+        <!-- Bas de page : Box Virtuelle + Techniciens + Graphiques -->
+        <div class="bottom-grid">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Liste clients : Mode Box Virtuelle</h3>
+                <p>Bascule automatique en secours</p>
+              </div>
+              <span class="pill-green">Actif</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Zone</th>
+                    <th>Box Virtuelle</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody id="vbox-clients-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3>Techniciens à envoyer</h3>
+                <p>Par priorité d'intervention</p>
+              </div>
+            </div>
+            <div class="dispatch-list" id="dispatch-list"></div>
+          </article>
+
+          <div class="charts-stack">
+            <article class="card chart-card">
+              <div class="card-header">
+                <h3>Évolution du débit moyen</h3>
+                <span class="pill-gray">7 jours</span>
+              </div>
+              <canvas id="speedChart" height="125"></canvas>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <h3>Pannes évitées</h3>
+                <span class="pill-green" id="prevented-chart-badge">28 ce mois</span>
+              </div>
+              <canvas id="preventedChart" height="115"></canvas>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VUE : PANNES & INCIDENTS -->
+      <section id="section-alerts" class="section-view hidden">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Alertes classées par urgence</h2>
+              <p>Triées par score de priorité décroissant (P1 à P4)</p>
+            </div>
+            <select id="alerts-severity-filter" class="filter-select">
+              <option value="ALL">Toutes les sévérités</option>
+              <option value="CRITIQUE">Critique</option>
+              <option value="HAUTE">Haute</option>
+              <option value="MOYENNE">Moyenne</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priorité</th>
+                  <th>Zone / Noeud</th>
+                  <th>Incident</th>
+                  <th>Impact</th>
+                  <th>Technicien recommandé</th>
+                  <th>Statut</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="all-alerts-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VUE : TECHNICIENS -->
+      <section id="section-technicians" class="section-view hidden">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Équipes techniciens Grand Abidjan</h2>
+              <p>Disponibilité et affectations en cours</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Technicien</th>
+                  <th>Équipe</th>
+                  <th>Zone de base</th>
+                  <th>Spécialité</th>
+                  <th>Tickets actifs</th>
+                  <th>Disponibilité</th>
+                </tr>
+              </thead>
+              <tbody id="technicians-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- VUE : STATISTIQUES PAR ZONE -->
+      <section id="section-stats" class="section-view hidden">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Statistiques des 14 communes</h2>
+              <p>Débit moyen 24h, latence, saturation et disponibilité 7 jours</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Commune</th>
+                  <th>Profil</th>
+                  <th>Météo</th>
+                  <th>Débit moy. 24h</th>
+                  <th>Latence 24h</th>
+                  <th>Saturation</th>
+                  <th>Dispo 7j</th>
+                  <th>Abonnés</th>
+                  <th>Incidents</th>
+                </tr>
+              </thead>
+              <tbody id="zone-stats-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="/admin/assets/app.js"></script>
+</body>
+</html>
