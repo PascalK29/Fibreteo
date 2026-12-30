@@ -109,9 +109,19 @@ def compute_best_download_recommendation(
     file_size_gb: float = 10.0,
 ) -> dict:
     best_pt = max(points, key=lambda p: p["predicted_download_mbps"])
-    best_hours = [p["forecast_for"].hour for p in points if p["is_best_download_window"]]
-    start_h = min(best_hours) if best_hours else best_pt["forecast_for"].hour
-    end_h = (max(best_hours) + 1) % 24 if best_hours else (start_h + 3) % 24
+    # Fenetre contigue optimale de 4 heures pour eviter un intervalle decoupe autour de minuit
+    window_size = min(4, len(points))
+    best_start_idx = 0
+    best_window_avg = -1.0
+    for i in range(len(points) - window_size + 1):
+        window = points[i : i + window_size]
+        avg_speed = sum(p["predicted_download_mbps"] for p in window) / window_size
+        if avg_speed > best_window_avg:
+            best_window_avg = avg_speed
+            best_start_idx = i
+
+    start_h = points[best_start_idx]["forecast_for"].hour
+    end_h = (points[best_start_idx + window_size - 1]["forecast_for"].hour + 1) % 24
 
     current_speed = max(zone.current_download_mbps, 15.0)
     best_speed = max(best_pt["predicted_download_mbps"], 30.0)

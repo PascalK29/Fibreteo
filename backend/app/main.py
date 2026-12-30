@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api.v1.router import api_router
 from app.core.config import settings
-from app.core.database import Base, SessionLocal, engine
+from app.core.database import Base, SessionLocal, create_schema_engine
 from app.simulator.generator import seed_database
 
 ADMIN_WEB_DIR = Path(__file__).resolve().parent / "admin_web"
@@ -16,7 +16,11 @@ ADMIN_WEB_DIR = Path(__file__).resolve().parent / "admin_web"
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    ddl_engine = create_schema_engine()
+    try:
+        Base.metadata.create_all(bind=ddl_engine)
+    finally:
+        ddl_engine.dispose()
     db = SessionLocal()
     try:
         seed_database(db, days=settings.simulation_seed_days)
