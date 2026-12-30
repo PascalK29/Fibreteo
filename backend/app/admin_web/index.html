@@ -6,57 +6,101 @@
   <title>Moov Fibre Côte d'Ivoire | Administration Réseau</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="/admin/assets/styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- SIDEBAR FIXE -->
+    <!-- SIDEBAR FIXE FIDELE A LA MAQUETTE -->
     <aside class="sidebar">
       <div class="sidebar-top">
         <div class="brand">
-          <div class="brand-mark">M</div>
+          <div class="brand-mark">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <path d="M5 23C6.5 14 9 9 11.5 9C14 9 14.5 18 16.5 18C18.5 18 19.5 10 22 10C24.5 10 26 15.5 27.5 23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.5 24.5C11 21 21 21 25.5 24.5" stroke="#FF7A00" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div class="brand-text">
-            <span class="brand-moov">Moov Fibre</span>
+            <span class="brand-moov">Moov</span>
+            <span class="brand-fibre">Fibre</span>
             <span class="brand-ci">Côte d'Ivoire</span>
           </div>
         </div>
 
-        <div class="role-label">Administration NOC</div>
+        <div class="role-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>Admin Moov</span>
+        </div>
 
         <nav class="nav-menu">
           <button class="nav-item active" data-section="overview">
-            <span>Vue d'ensemble</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Vue d'ensemble
+            </span>
           </button>
           <button class="nav-item" data-section="map">
-            <span>Carte réseau</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Carte réseau
+            </span>
           </button>
           <button class="nav-item" data-section="clients">
-            <span>Clients</span>
-            <span class="nav-count" id="nav-clients-count">12 847</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Clients
+            </span>
+            <span class="nav-badge-orange" id="nav-clients-count">12 847</span>
           </button>
           <button class="nav-item" data-section="vbox">
-            <span>Box Virtuelle</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 17h.01M10 17h.01M8 9a6 6 0 0 1 8 0M12 13V9"/></svg>
+              Box Virtuelle
+            </span>
+            <span class="nav-dot-green"></span>
           </button>
           <button class="nav-item" data-section="technicians">
-            <span>Techniciens</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              Techniciens
+            </span>
           </button>
           <button class="nav-item" data-section="alerts">
-            <span>Pannes &amp; Incidents</span>
-            <span class="nav-count nav-count-alert" id="nav-alerts-count">7</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Pannes &amp; Incidents
+            </span>
+            <span class="nav-badge-orange" id="nav-alerts-count">7</span>
+          </button>
+          <button class="nav-item" data-section="alerts">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Alertes réseau
+            </span>
+            <span class="nav-dot-orange"></span>
           </button>
           <button class="nav-item" data-section="stats">
-            <span>Statistiques</span>
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg>
+              Statistiques
+            </span>
+          </button>
+          <button class="nav-item" data-section="stats">
+            <span class="nav-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Paramètres
+            </span>
           </button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        <div class="network-meta">
-          <div class="network-meta-title">Grand Abidjan</div>
-          <div class="network-meta-sub" id="sidebar-coverage">92% en ligne · 14 communes</div>
-          <button class="btn-sidebar" id="btn-sim-tick" type="button">Actualiser la télémétrie</button>
+        <div class="network-box">
+          <div class="network-box-title">Réseau Fibre Abidjan</div>
+          <div class="network-box-sub" id="sidebar-coverage">Couverture 92% · 14 communes</div>
+          <button class="btn-sidebar-ghost" id="btn-see-network" type="button">Voir le réseau</button>
         </div>
 
         <div class="admin-profile">
@@ -65,6 +109,7 @@
             <div class="profile-name">K. Koné</div>
             <div class="profile-role">Administrateur</div>
           </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="profile-chevron"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       </div>
     </aside>
@@ -72,26 +117,36 @@
     <!-- CONTENU PRINCIPAL -->
     <main class="main-content">
       <header class="topbar">
-        <div>
-          <h1 class="page-title">Bonjour, Kouassi</h1>
-          <div class="page-subtitle">
-            <span id="live-datetime">Réseau Moov Fibre · Abidjan</span>
-            <span class="sep">|</span>
-            <span class="status-inline"><i class="dot dot-green"></i>Système opérationnel</span>
+        <div class="greeting-block">
+          <h1 class="greeting-title">Bonjour, Kouassi</h1>
+          <div class="greeting-sub">
+            <span id="live-datetime">Vue d'ensemble du réseau Moov Fibre · Abidjan</span>
+          </div>
+          <div class="system-ok-line">
+            <span class="dot-green"></span>
+            <span>Système opérationnel</span>
           </div>
         </div>
 
-        <div class="topbar-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input
             type="search"
             id="global-search"
             class="search-input"
-            placeholder="Rechercher un client, une zone, un code box..."
+            placeholder="Rechercher un client, une zone, un technicien..."
           />
-          <button class="btn-secondary" id="btn-bell" type="button">
-            Alertes (<span id="bell-count">7</span>)
+        </div>
+
+        <div class="topbar-right">
+          <button class="lang-btn" type="button">FR ▾</button>
+
+          <button class="bell-btn" id="btn-bell" type="button" title="Alertes actives">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-count" id="bell-count">3</span>
           </button>
-          <button class="btn-primary" id="btn-open-modal" type="button">
+
+          <button class="btn-new-intervention" id="btn-open-modal" type="button">
             + Nouvelle intervention
           </button>
         </div>
@@ -99,116 +154,160 @@
 
       <!-- VUE D'ENSEMBLE -->
       <section id="section-overview" class="section-view">
-        <!-- 4 KPI sobres -->
+        <!-- 4 KPI CARDS AVEC SPARKLINES SOBRES -->
         <div class="kpi-grid">
           <article class="card kpi-card">
-            <div class="kpi-label">Débit moyen</div>
-            <div class="kpi-row">
-              <span class="kpi-value" id="kpi-speed">--</span>
-              <span class="kpi-unit">Mbps</span>
+            <div class="kpi-text">
+              <div class="kpi-label">Débit moyen</div>
+              <div class="kpi-val-row">
+                <span class="kpi-num" id="kpi-speed">--</span>
+                <span class="kpi-unit">Mbps</span>
+                <span class="kpi-delta up" id="kpi-speed-delta">+12,4%</span>
+              </div>
+              <div class="kpi-sub">vs hier</div>
             </div>
-            <div class="kpi-foot"><span class="delta-pos" id="kpi-speed-delta">+12,4%</span> vs hier</div>
+            <svg class="sparkline" viewBox="0 0 84 32">
+              <path d="M2,26 L16,24 L30,24 L44,19 L58,20 L70,12 L82,15 L82,32 L2,32 Z" fill="rgba(14, 99, 224, 0.10)"/>
+              <path d="M2,26 L16,24 L30,24 L44,19 L58,20 L70,12 L82,15" fill="none" stroke="#0e63e0" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
           </article>
 
           <article class="card kpi-card">
-            <div class="kpi-label">Pannes évitées</div>
-            <div class="kpi-row">
-              <span class="kpi-value" id="kpi-prevented">--</span>
+            <div class="kpi-text">
+              <div class="kpi-label">Pannes évitées</div>
+              <div class="kpi-val-row">
+                <span class="kpi-num" id="kpi-prevented">--</span>
+                <span class="kpi-delta up" id="kpi-prevented-delta">+40%</span>
+              </div>
+              <div class="kpi-sub">ce mois-ci</div>
             </div>
-            <div class="kpi-foot"><span class="delta-pos" id="kpi-prevented-delta">+40%</span> ce mois-ci</div>
+            <svg class="sparkline" viewBox="0 0 84 32">
+              <path d="M2,27 L16,25 L30,20 L44,22 L58,15 L70,11 L82,14 L82,32 L2,32 Z" fill="rgba(234, 88, 12, 0.10)"/>
+              <path d="M2,27 L16,25 L30,20 L44,22 L58,15 L70,11 L82,14" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
           </article>
 
           <article class="card kpi-card">
-            <div class="kpi-label">Clients en secours</div>
-            <div class="kpi-row">
-              <span class="kpi-value" id="kpi-backup">--</span>
+            <div class="kpi-text">
+              <div class="kpi-label">Clients en secours</div>
+              <div class="kpi-val-row">
+                <span class="kpi-num" id="kpi-backup">--</span>
+                <span class="kpi-delta up" id="kpi-backup-delta">+8,1%</span>
+              </div>
+              <div class="kpi-sub">box basculées</div>
             </div>
-            <div class="kpi-foot"><span class="delta-pos" id="kpi-backup-delta">+8,1%</span> box basculées</div>
+            <svg class="sparkline" viewBox="0 0 84 32">
+              <path d="M2,25 L16,22 L30,23 L44,17 L58,19 L70,12 L82,15 L82,32 L2,32 Z" fill="rgba(14, 99, 224, 0.10)"/>
+              <path d="M2,25 L16,22 L30,23 L44,17 L58,19 L70,12 L82,15" fill="none" stroke="#0e63e0" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
           </article>
 
           <article class="card kpi-card">
-            <div class="kpi-label">Pannes actives</div>
-            <div class="kpi-row">
-              <span class="kpi-value" id="kpi-outages">--</span>
+            <div class="kpi-text">
+              <div class="kpi-label">Pannes actives</div>
+              <div class="kpi-val-row">
+                <span class="kpi-num" id="kpi-outages">--</span>
+                <span class="kpi-delta up" id="kpi-outages-delta">-3 ↓</span>
+              </div>
+              <div class="kpi-sub">vs hier</div>
             </div>
-            <div class="kpi-foot"><span class="delta-pos" id="kpi-outages-delta">-3</span> vs hier</div>
+            <svg class="sparkline" viewBox="0 0 84 32">
+              <path d="M2,9 L18,13 L34,15 L50,19 L66,23 L82,27 L82,32 L2,32 Z" fill="rgba(220, 38, 38, 0.10)"/>
+              <path d="M2,9 L18,13 L34,15 L50,19 L66,23 L82,27" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
           </article>
         </div>
 
-        <!-- CARTE + ALERTE PRIORITAIRE -->
+        <!-- MIDDLE ROW : CARTE RESEAU + ALERTE PANNE PREVUE -->
         <div class="middle-grid">
           <article class="card map-card">
-            <div class="card-head">
+            <div class="map-top-bar">
               <div>
-                <h2 class="card-title">Carte réseau · Abidjan</h2>
-                <p class="card-desc">État en direct des 14 communes</p>
+                <h2 class="card-title-lg">Carte réseau · Abidjan</h2>
+                <p class="card-subtitle">État des zones en temps réel (14 communes)</p>
               </div>
-              <div class="map-head-right">
+              <div class="map-controls">
                 <div class="legend-inline">
-                  <span><i class="dot dot-green"></i>Stable</span>
-                  <span><i class="dot dot-orange"></i>Dégradée</span>
-                  <span><i class="dot dot-red"></i>En panne</span>
+                  <span><i class="dot dot-green"></i>Zone stable</span>
+                  <span><i class="dot dot-orange"></i>Zone dégradée</span>
+                  <span><i class="dot dot-red"></i>Zone en panne</span>
                 </div>
-                <button class="btn-small" id="btn-expand-map" type="button">Agrandir</button>
+                <button class="btn-expand" id="btn-expand-map" type="button">Agrandir</button>
               </div>
             </div>
 
             <div class="map-frame">
-              <div class="map-overlay-tag" id="map-nodes-pill">142 noeuds · 96% en ligne</div>
+              <div class="map-badge-nodes" id="map-nodes-pill">142 noeuds · 96% en ligne</div>
+              <button class="map-badge-refresh" id="btn-sim-tick" type="button" title="Cliquer pour actualiser la télémétrie">
+                <span id="last-update-label">Mise à jour il y a 2 min</span>
+              </button>
               <div id="abidjan-map"></div>
             </div>
 
             <div class="zone-strip" id="selected-zone-bar">
-              Cliquez sur une commune de la carte pour afficher sa télémétrie.
+              Cliquez sur une zone de la carte pour afficher sa télémétrie en direct.
             </div>
           </article>
 
           <article class="card alert-panel">
-            <div class="card-head">
-              <h2 class="card-title">Panne prévue prioritaire</h2>
-              <span class="tag-neutral" id="last-update-label">Veille active</span>
+            <div class="alert-panel-header">
+              <h2 class="card-title-md">Alertes · Panne prévue</h2>
+              <span class="tag-status">Veille active</span>
             </div>
 
-            <div class="alert-box">
-              <div class="alert-box-title" id="fa-title">Chargement...</div>
-              <div class="alert-box-sub" id="fa-sub"></div>
-              <p class="alert-box-desc" id="fa-desc"></p>
+            <div class="callout-alert">
+              <div class="callout-title" id="fa-title">Risque élevé de panne fibre</div>
+              <div class="callout-sub" id="fa-sub">Secteur Abobo · Noeud N-AB-214</div>
+              <p class="callout-desc" id="fa-desc">Charge +38% et température élevée détectées. Probabilité de coupure : 82% dans les 6 prochaines heures.</p>
             </div>
 
-            <div class="metrics-trio">
-              <div class="trio-cell">
-                <span class="trio-label">Probabilité</span>
-                <strong class="trio-val" id="fa-prob">--%</strong>
+            <div class="alert-metrics-strip">
+              <div class="am-cell">
+                <svg class="donut-ring" width="34" height="34" viewBox="0 0 40 40">
+                  <circle cx="20" cy="20" r="15" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+                  <circle id="fa-donut-arc" cx="20" cy="20" r="15" fill="none" stroke="#ea580c" stroke-width="4" stroke-dasharray="94.2" stroke-dashoffset="17" stroke-linecap="round" transform="rotate(-90 20 20)"/>
+                </svg>
+                <div>
+                  <div class="am-label">Probabilité</div>
+                  <div class="am-val" id="fa-prob">82%</div>
+                </div>
               </div>
-              <div class="trio-cell">
-                <span class="trio-label">Horizon</span>
-                <strong class="trio-val" id="fa-horizon">--h</strong>
+              <div class="am-cell am-divider">
+                <div>
+                  <div class="am-label">Horizon</div>
+                  <div class="am-val" id="fa-horizon">6h</div>
+                </div>
               </div>
-              <div class="trio-cell">
-                <span class="trio-label">Impact estimé</span>
-                <strong class="trio-val" id="fa-impact">-- clients</strong>
+              <div class="am-cell am-divider">
+                <div>
+                  <div class="am-label">Impact estimé</div>
+                  <div class="am-val" id="fa-impact">320 clients</div>
+                </div>
               </div>
             </div>
 
-            <div class="alert-actions">
-              <button class="btn-accent" id="btn-notify-clients" type="button">
-                Prévenir les clients concernés
+            <div class="alert-cta-stack">
+              <button class="btn-orange-cta" id="btn-notify-clients" type="button">
+                Prévenir les clients concernés →
               </button>
-              <button class="link-plain" id="btn-view-full-analysis" type="button">
-                Voir toutes les alertes ›
-              </button>
+              <button class="link-center" id="btn-view-full-analysis" type="button">Voir l'analyse complète ›</button>
               <div class="notify-feedback" id="notify-feedback"></div>
+            </div>
+
+            <div class="alert-panel-footer">
+              <span class="dot-green"></span>
+              <span>Dernière analyse il y a 4 min</span>
             </div>
           </article>
         </div>
 
-        <!-- BAS DE PAGE : 3 COLONNES -->
+        <!-- BOTTOM ROW : 3 COLONNES (CLIENTS BOX VIRTUELLE | TECHNICIENS | 2 GRAPHIQUES) -->
         <div class="bottom-grid">
           <article class="card">
-            <div class="card-head">
+            <div class="card-head-row">
               <div>
-                <h3 class="card-title">Clients · Mode Box Virtuelle</h3>
-                <p class="card-desc">Bascule automatique en secours</p>
+                <h3 class="card-title-md">Liste clients · Mode Box Virtuelle</h3>
+                <p class="card-subtitle">Bascule automatique en secours</p>
               </div>
               <label class="switch-wrap">
                 <input type="checkbox" id="vbox-master-switch" checked />
@@ -218,7 +317,7 @@
             </div>
 
             <div class="table-wrap">
-              <table class="data-table">
+              <table class="clean-table">
                 <thead>
                   <tr>
                     <th>Client</th>
@@ -230,27 +329,27 @@
                 <tbody id="vbox-clients-body"></tbody>
               </table>
             </div>
-            <div class="card-foot-link">
-              <button class="link-plain" id="btn-all-clients" type="button">Voir tous les clients ›</button>
+            <div class="card-bottom-link">
+              <button class="link-center" id="btn-all-clients" type="button">Voir tous les clients (12 847) ›</button>
             </div>
           </article>
 
           <article class="card">
-            <div class="card-head">
+            <div class="card-head-row">
               <div>
-                <h3 class="card-title">Techniciens à envoyer</h3>
-                <p class="card-desc">Classés par priorité d'intervention</p>
+                <h3 class="card-title-md">Techniciens à envoyer</h3>
+                <p class="card-subtitle">Par priorité d'intervention</p>
               </div>
-              <button class="link-plain" id="btn-all-techs" type="button">Tout voir ›</button>
+              <button class="link-blue-sm" id="btn-all-techs" type="button">Tout voir ›</button>
             </div>
             <div class="dispatch-list" id="dispatch-list"></div>
           </article>
 
           <div class="charts-column">
             <article class="card chart-box">
-              <div class="card-head compact">
-                <h3 class="card-title">Débit moyen (7 jours)</h3>
-                <span class="tag-neutral">Mbps</span>
+              <div class="card-head-row compact">
+                <h3 class="card-title-sm">Évolution du débit moyen</h3>
+                <span class="chip-select">7 jours</span>
               </div>
               <div class="chart-canvas-wrap">
                 <canvas id="speedChart"></canvas>
@@ -258,9 +357,9 @@
             </article>
 
             <article class="card chart-box">
-              <div class="card-head compact">
-                <h3 class="card-title">Pannes évitées</h3>
-                <span class="tag-neutral" id="prevented-chart-badge">28 ce mois</span>
+              <div class="card-head-row compact">
+                <h3 class="card-title-sm">Pannes évitées</h3>
+                <span class="green-stat" id="prevented-chart-badge">● 28 ce mois-ci</span>
               </div>
               <div class="chart-canvas-wrap">
                 <canvas id="preventedChart"></canvas>
@@ -273,10 +372,10 @@
       <!-- PANNES & INCIDENTS -->
       <section id="section-alerts" class="section-view hidden">
         <article class="card">
-          <div class="card-head">
+          <div class="card-head-row">
             <div>
-              <h2 class="card-title">Pannes &amp; Alertes classées par urgence</h2>
-              <p class="card-desc">Priorité P1 à P4</p>
+              <h2 class="card-title-lg">Pannes &amp; Alertes classées par urgence</h2>
+              <p class="card-subtitle">Priorité P1 à P4</p>
             </div>
             <select id="alerts-severity-filter" class="filter-select">
               <option value="ALL">Toutes les sévérités</option>
@@ -286,7 +385,7 @@
             </select>
           </div>
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="clean-table">
               <thead>
                 <tr>
                   <th>Priorité</th>
@@ -307,19 +406,19 @@
       <!-- CLIENTS -->
       <section id="section-clients" class="section-view hidden">
         <article class="card">
-          <div class="card-head">
+          <div class="card-head-row">
             <div>
-              <h2 class="card-title">Abonnés Fibre &amp; Box Virtuelle</h2>
-              <p class="card-desc">Suivi des box et sessions de secours</p>
+              <h2 class="card-title-lg">Abonnés Fibre &amp; Box Virtuelle</h2>
+              <p class="card-subtitle">Suivi des box et bascules de secours 4G+</p>
             </div>
           </div>
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="clean-table">
               <thead>
                 <tr>
                   <th>Abonné</th>
                   <th>Zone &amp; Offre</th>
-                  <th>Box Virtuelle</th>
+                  <th>Code Box Virtuelle</th>
                   <th>Quota consommé</th>
                   <th>Statut</th>
                 </tr>
@@ -333,22 +432,22 @@
       <!-- TECHNICIENS -->
       <section id="section-technicians" class="section-view hidden">
         <article class="card">
-          <div class="card-head">
+          <div class="card-head-row">
             <div>
-              <h2 class="card-title">Équipes Techniciens · Grand Abidjan</h2>
-              <p class="card-desc">Disponibilité et interventions en cours</p>
+              <h2 class="card-title-lg">Équipes Techniciens · Grand Abidjan</h2>
+              <p class="card-subtitle">Disponibilité terrain et affectations en cours</p>
             </div>
           </div>
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="clean-table">
               <thead>
                 <tr>
                   <th>Technicien</th>
                   <th>Équipe</th>
                   <th>Zone de base</th>
                   <th>Spécialité</th>
-                  <th>Tickets actifs</th>
-                  <th>Statut</th>
+                  <th>Interventions actives</th>
+                  <th>Disponibilité</th>
                 </tr>
               </thead>
               <tbody id="technicians-body"></tbody>
@@ -360,14 +459,14 @@
       <!-- STATISTIQUES -->
       <section id="section-stats" class="section-view hidden">
         <article class="card">
-          <div class="card-head">
+          <div class="card-head-row">
             <div>
-              <h2 class="card-title">Statistiques des 14 communes</h2>
-              <p class="card-desc">Débit moyen 24h, latence, saturation et disponibilité 7 jours</p>
+              <h2 class="card-title-lg">Statistiques des 14 communes</h2>
+              <p class="card-subtitle">Débit moyen 24h, latence, saturation et disponibilité 7 jours</p>
             </div>
           </div>
           <div class="table-wrap">
-            <table class="data-table">
+            <table class="clean-table">
               <thead>
                 <tr>
                   <th>Commune</th>
@@ -393,18 +492,18 @@
   <div class="modal-backdrop hidden" id="intervention-modal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Affecter une intervention</h3>
+        <h3>Affecter une nouvelle intervention</h3>
         <button type="button" class="modal-close" id="btn-close-modal">✕</button>
       </div>
       <div class="modal-body">
-        <label class="field-label">Incident</label>
+        <label class="field-label">Incident à traiter</label>
         <select id="modal-alert-select" class="field-input"></select>
         <label class="field-label">Technicien</label>
         <select id="modal-tech-select" class="field-input"></select>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn-secondary" id="btn-cancel-modal">Annuler</button>
-        <button type="button" class="btn-primary" id="btn-confirm-modal">Confirmer</button>
+        <button type="button" class="btn-cancel" id="btn-cancel-modal">Annuler</button>
+        <button type="button" class="btn-confirm" id="btn-confirm-modal">Confirmer l'affectation</button>
       </div>
     </div>
   </div>
